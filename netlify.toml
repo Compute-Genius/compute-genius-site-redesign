@@ -42,3 +42,18 @@
   from = "/subscriptions.html"
   to = "/#plans"
   status = 301
+
+# Free email security check, served by the Compute Genius console (signed proxy).
+# Requires the CG_PROXY_SIGNATURE environment variable in Netlify (Runtime scope).
+[[redirects]]
+  from = "/email-security-check"
+  to = "/email-security-check/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/email-security-check/*"
+  to = "https://admin.computegenius.com/_public-tools/:splat"
+  status = 200
+  force = true
+  signed = "CG_PROXY_SIGNATURE"
