@@ -14,6 +14,14 @@
     d.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
   }
 
+  /* tools menu */
+  d.querySelectorAll('.dd').forEach(function(dd){
+    var b=dd.querySelector('.dd-b');
+    b.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+    d.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+    dd.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}});
+  });
+
   /* reveals */
   var rv=d.querySelectorAll('.rv');
   if('IntersectionObserver' in window && !reduce){
